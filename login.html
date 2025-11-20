@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login Hotspot - Kafe Sahabat</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Video Intro fullscreen -->
+  <video id="introVideo" autoplay muted playsinline>
+    <source src="opening.mp4" type="video/mp4" />
+    Browser Anda tidak mendukung video.
+  </video>
+
+  <!-- Background image (blurred) -->
+  <img id="backgroundImage" src="cafe 1.png" alt="Background" />
+
+  <!-- Overlay hitam transparan -->
+  <div class="overlay"></div>
+
+  <!-- Kontainer login -->
+  <div class="login-container" id="loginContainer">
+    <div class="login-box">
+      <img src="logo.png" alt="Universal Broadband Logo" class="logo" />
+
+      <h2>Login Hotspot</h2>
+
+      <p class="subtitle">INTERNET NGEBUT TANPA PAKAI RIBET</p>
+
+      <form name="login" action="$(link-login-only)" method="post" onsubmit="return doLogin(event)">
+        <input type="hidden" name="dst" value="$(link-status)" />
+        <input type="hidden" name="popup" value="false" />
+        <input type="text" name="username" placeholder="Username" required autocomplete="username" />
+        <input type="password" name="password" placeholder="Password" required autocomplete="current-password" />
+        <button type="submit">Masuk</button>
+        <p class="error-msg">$(if error) $(error) $(endif)</p>
+      </form>
+
+      <div class="qrcode-container">
+        <div class="qrcode-item">
+          <img src="qr cuci mobil.png" alt="Pesan AMC Caci Mobil" />
+          <p>Pesan AMC Cuci Mobil</p>
+        </div>
+        <div class="qrcode-item middle">
+          <img src="qr no pa andi.png" alt="QR Kopi Keren" />
+          <p>Universal Broadband</p>
+        </div>
+        <div class="qrcode-item">
+          <img src="qr smoot listrik.png" alt="Info SMOOT motor listrik" />
+          <p>Info SMOOT Motor Listrik</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

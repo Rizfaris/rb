@@ -1,0 +1,188 @@
+/* Reset dan base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden; /* agar tidak scroll saat video tampil */
+  background: black;
+  position: relative;
+}
+
+/* Video fullscreen */
+#introVideo {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  z-index: 20;
+  background: black;
+}
+
+/* Background image dengan blur dan sembunyi default */
+#backgroundImage {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  filter: blur(0,5px) brightness(1,5);
+  z-index: 5;
+  display: none;
+}
+
+/* Overlay hitam transparan, sembunyi default */
+.overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0,0,0,0.45);
+  z-index: 6;
+  display: none;
+}
+
+/* Login container */
+.login-container {
+  position: relative;
+  z-index: 10;
+  max-width: 360px;
+  width: 90%;
+  margin: 0 auto;
+  background: rgba(245, 245, 245, 0.74);
+  backdrop-filter: blur(2,5px);
+  border-radius: 20px;
+  padding: 35px 40px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+  color: #222;
+  text-align: center;
+  display: none;
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out;
+  user-select: none;
+}
+
+/* Logo */
+.login-box .logo {
+  max-width: 180px;
+  margin-bottom: 15px;
+}
+
+/* Header text */
+.login-box h2 {
+  font-weight: 700;
+  font-size: 1.9rem;
+  color: #2a2a2a;
+  margin-bottom: 10px;
+}
+
+.login-box .subtitle {
+  font-weight: 500;
+  font-size: 0.9rem;
+  margin-bottom: 25px;
+  color: #444;
+  letter-spacing: 1px;
+}
+
+/* Form inputs */
+form input[type="text"],
+form input[type="password"] {
+  width: 80%;
+  padding: 12px 15px;
+  margin: 10px auto;
+  font-size: 1rem;
+  border-radius: 12px;
+  border: 1.5px solid #aaa;
+  outline: none;
+  transition: border-color 0.3s ease;
+  display: block;
+}
+
+form input[type="text"]:focus,
+form input[type="password"]:focus {
+  border-color: #264653;
+  box-shadow: 0 0 8px #264653aa;
+}
+
+/* Submit button */
+form button {
+  width: 80%;
+  padding: 13px 0;
+  margin-top: 15px;
+  border-radius: 15px;
+  border: none;
+  background-color: #264653;
+  color: white;
+  font-weight: 600;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+form button:hover {
+  background-color: #2a9d8f;
+}
+
+.error-msg {
+  margin-top: 15px;
+  color: #d9534f;
+  font-weight: 600;
+  min-height: 22px;
+}
+
+/* QR Code Container */
+.qrcode-container {
+  margin-top: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.qrcode-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 30%;
+}
+
+.qrcode-item.middle {
+  width: 35%;
+}
+
+.qrcode-item img {
+  width: 100%;
+  max-width: 100px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.qrcode-item img:hover {
+  transform: scale(1.05);
+}
+
+.qrcode-item p {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #555;
+}
+
+/* Responsive */
+@media(max-width: 480px) {
+  .qrcode-container {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .qrcode-item, .qrcode-item.middle {
+    width: 70%;
+    margin: 0 auto;
+  }
+}
